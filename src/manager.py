@@ -19,14 +19,10 @@ from src.models import (
 
 
 class Manager:
-    """
-    Manager class responsible for loading data and providing methods
-    to manage apartments, tenants, transfers, bills, and apartment events.
-    """
+    """Manager class responsible for loading data and providing methods to manage rentals."""
 
     def __init__(self, parameters: Parameters):
         self.parameters = parameters
-
         self.apartments = {}
         self.tenants = {}
         self.transfers = []
@@ -169,7 +165,21 @@ class Manager:
         return output
 
     def calculate_tax(self, year: int, month: int, tax_rate: float) -> float:
-        """Calculate the tax amount based on the total income from transfers."""
+        """
+        Calculate the tax amount based on the total income from transfers.
+
+        Args:
+            year (int): The year of the settlement.
+            month (int): The month of the settlement.
+            tax_rate (float): The tax rate to apply (e.g., 0.23).
+
+        Returns:
+            float: The calculated tax amount.
+
+        Example:
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(year=2024, month=5, tax_rate=0.23)
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers
@@ -193,7 +203,19 @@ class Manager:
         return total_deposits - total_due
 
     def get_annual_balance(self, year: int) -> float:
-        """Calculate the annual balance for a given year based on transfers and bills."""
+        """
+        Calculate the annual balance for a given year based on transfers and bills.
+
+        Args:
+            year (int): The year for which to calculate the balance.
+
+        Returns:
+            float: The annual balance (total income minus total due).
+
+        Example:
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2023)
+        """
         total_income = sum(
             transfer.amount_pln
             for transfer in self.transfers

@@ -251,7 +251,14 @@ class Manager:
         return True
 
     def check_tenant_blacklist(self, tenant_name: str) -> bool:
-        """Check if a tenant is in the blacklist."""
+        """
+        Check if a tenant is in the blacklist.
+
+        Example:
+            >>> manager = Manager(Parameters())
+            >>> manager.check_tenant_blacklist("Jan Kowalski")
+            False
+        """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name
         )
